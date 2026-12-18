@@ -4,7 +4,7 @@
 // free plan's limit of 10 requests a minute.
 
 const API = "https://api.football-data.org/v4";
-const C = "(PL|PD|SA|BL1|FL1|CL|ELC)";
+const C = "(PL|PD|SA|BL1|FL1|CL|ELC|DED|PPL|BSA|EC|WC)";
 
 // Allowed paths and how many seconds to cache each one.
 const RULES = [
