@@ -344,7 +344,8 @@ view.table = async (code) => {
   fill("#t-t", async () => {
     const s = await standings(C.code);
     if (s.season) $("#t-s").textContent = `${C.country} · ${s.season.startDate?.slice(0,4)}/${s.season.endDate?.slice(2,4)} season`;
-    return s.groups.map(g => `${g.group ? `<h3 style="margin:18px 0 8px">${esc(g.group.replace(/_/g, " "))}</h3>` : ""}${table(g.table, C, {form: true})}`).join("") +
+    const multi = s.groups.length > 1, hasForm = s.groups.some(g => g.table.some(r => r.form));
+    return s.groups.map(g => `${multi && g.group ? `<h3 style="margin:18px 0 8px">${esc(g.group.replace(/_/g, " "))}</h3>` : ""}${table(g.table, C, {form: hasForm})}`).join("") +
       `<div class="key"><span><i style="background:var(--acc)"></i>Top ${C.top}</span>${C.bot ? `<span><i style="background:var(--loss)"></i>Bottom ${C.bot}</span>` : ""}</div>`;
   });
 };
