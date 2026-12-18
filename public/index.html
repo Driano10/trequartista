@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Trequartista</title>
+<meta name="description" content="Football scores, fixtures, league tables, squads and player profiles across Europe's top leagues.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b2350">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("tq-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#151d2e);--card:light-dark(#ffffff,#1e2940);--soft:light-dark(#eef2f8,#25324d);--line:light-dark(#e2e7f0,#2e3c5a);--ink:light-dark(#0f1b33,#e9eef8);--mute:light-dark(#5d6a82,#a3b0c8);--brand:light-dark(#0b2350,#8fb3ff);--brandbg:light-dark(#0b2350,#2a3f6b);--acc:#2f7cf6;--win:#17a34a;--draw:#8792a6;--loss:#e5484d;--live:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Josefin Sans",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.hdr{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand img{height:30px;width:auto}
+.brand b{font:700 19px/1 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.brand b small{font-size:11px;display:block;letter-spacing:.3em;color:var(--mute)}
+.mk-d{display:none}
+:root[data-theme=dark] .mk-l{display:none}:root[data-theme=dark] .mk-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mk-l{display:none}:root:not([data-theme=light]) .mk-d{display:block}}
+nav{display:flex;gap:2px}
+nav a{display:flex;align-items:center;gap:7px;padding:0 13px;height:44px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a[aria-current]{background:var(--soft);color:var(--brand)}
+nav svg{width:20px;height:20px}
+.tbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mute)}
+.tbtn svg{width:20px;height:20px}
+@media(max-width:760px){nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:10}
+nav a{flex-direction:column;gap:2px;height:54px;padding:4px 6px;font-size:11px;flex:1;justify-content:center}
+nav a[aria-current]{background:none}body{padding-bottom:72px}.brand b{font-size:16px}}
+
+main{padding:20px 0 32px;min-height:70vh}
+.sec{margin-top:28px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sh h2{font-size:24px}
+.sh a,.link{font-weight:600;font-size:14px;color:var(--acc);text-decoration:none;cursor:pointer}
+.pg{font-size:clamp(30px,5vw,42px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.badge{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 10px/1 Inter,sans-serif;letter-spacing:.02em;box-shadow:inset 0 0 0 3px var(--ring)}
+.av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--brand);font:700 14px Inter,sans-serif}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--brandbg);border-color:var(--brandbg);color:#fff}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.msg{padding:32px 20px;text-align:center;color:var(--mute)}
+.sk{background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:12px;height:60px;margin-bottom:8px}
+@keyframes sk{to{background-position:-200% 0}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#0b2350,#1d4a8f);color:#fff;border-radius:20px;padding:28px}
+.hero img{width:100%;max-width:360px;justify-self:center}
+.hero h1{font-size:clamp(30px,4.6vw,46px);margin-bottom:10px}
+.hero p{margin:0;color:#d5e1f7;max-width:46ch}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.hero img{max-width:220px;order:-1}}
+
+.ml{padding:4px 0}
+.dh{padding:12px 16px 6px;font-size:13px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:center;gap:10px;padding:12px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line);min-height:60px}
+.mrow:last-child{border-bottom:0}
+.mrow:hover{background:var(--soft)}
+.mrow .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.mrow .t.h{justify-content:flex-end;text-align:right}
+.mrow .t.h .badge{order:2}
+.mrow .s{text-align:center;font:700 18px Inter,sans-serif;background:var(--soft);border-radius:10px;padding:6px 0;line-height:1.2}
+.mrow .s small{display:block;font-size:11px;font-weight:600;color:var(--mute)}
+.mrow .s.ko{font:600 14px Inter,sans-serif;color:var(--mute);background:none}
+.mrow .s.lv{background:var(--live);color:#fff}.mrow .s.lv small{color:#fff}
+@media(max-width:480px){.mrow{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);padding:12px 10px;gap:6px}.mrow .t{font-size:14px;gap:6px}.mrow .t .nm-l{display:none}}
+@media(min-width:481px){.mrow .t .nm-s{display:none}}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.days button{flex:none;scroll-snap-align:center;min-width:64px;height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);line-height:1.15;font-size:12px;color:var(--mute)}
+.days button b{display:block;font-size:17px;color:var(--ink)}
+.days button[aria-pressed=true]{background:var(--brandbg);border-color:var(--brandbg);color:#d5e1f7}.days button[aria-pressed=true] b{color:#fff}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:12px;font-weight:600;color:var(--mute);padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .cl{text-align:left}
+.tbl .cl button{display:flex;align-items:center;gap:10px;font-weight:600;min-height:36px;text-align:left}
+.tbl .cl small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.tbl .pos{width:40px;font-weight:600;color:var(--mute)}
+.tbl tr.zt td.pos{box-shadow:inset 3px 0 var(--acc)}
+.tbl tr.zb td.pos{box-shadow:inset 3px 0 var(--loss)}
+.tbl tr.me td{background:var(--soft)}
+.tbl .pts{font-weight:700}
+.form{display:inline-flex;gap:3px}
+.form i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 10px Inter,sans-serif;font-style:normal;color:#fff}
+.W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--loss)}
+@media(max-width:600px){.tbl .opt{display:none}.tbl{font-size:14px}}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:24px}
+.ph .av{width:88px;height:88px;font-size:30px;background:var(--brandbg);color:#fff}
+.ph h1{font-size:clamp(28px,4.5vw,40px)}
+.ph .meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--mute);margin-top:8px;font-size:15px}
+.ph .meta button{color:var(--acc);font-weight:600}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-radius:0 0 16px 16px;overflow:hidden}
+.kf div{background:var(--card);padding:14px 10px;text-align:center}
+.kf b{display:block;font:700 24px Inter,sans-serif;color:var(--brand)}
+.kf small{color:var(--mute);font-size:13px}
+.facts{padding:4px 18px}
+.facts p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts p:last-child{border:0}
+.facts span{color:var(--mute)}
+.facts b{text-align:right;font-weight:600}
+@media(max-width:520px){.ph{grid-template-columns:1fr}.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pc{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;width:100%;min-height:68px}
+.pc:hover{border-color:var(--acc)}
+.pc b{display:block;font-size:15px}
+.pc small{color:var(--mute);font-size:13px}
+.pc .n{margin-left:auto;text-align:right;font:700 20px Inter,sans-serif;color:var(--brand)}
+.pc .n small{display:block;font:500 11px Inter,sans-serif}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.cmp select{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;width:100%;font-size:16px}
+.vs{padding:6px 18px 14px}
+.vs .row{margin:14px 0}
+.vs .row p{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;margin:0 0 6px;font-size:14px;text-align:center}
+.vs .row p b:first-child{text-align:left}.vs .row p b:last-child{text-align:right}
+.vs .row p span{color:var(--mute)}
+.vs .tr{display:flex;gap:4px;height:10px}
+.vs .tr i{border-radius:5px;background:var(--acc)}
+.vs .tr i+i{background:#f59e0b}
+.vs .lg{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;padding-top:12px}
+.vs .lg span:first-child{color:var(--acc)}.vs .lg span:last-child{color:#d97706;text-align:right}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+<a class="brand" href="#home" aria-label="The Trequartista home"><img class="mk-l" src="mark-navy.png" alt=""><img class="mk-d" src="mark-white.png" alt=""><b><small>The</small>Trequartista</b></a>
+<nav id="nav">
+<a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#matches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Matches</a>
+<a href="#table-PL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>Tables</a>
+<a href="#players-PL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Players</a>
+<a href="#clubs-PL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Clubs</a>
+</nav>
+<button class="tbtn" id="theme" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+</div></header>
+
+<main class="wrap" id="app" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+
+<footer class="wrap" style="padding:8px 16px 40px;color:var(--mute);font-size:13px">
+<p style="margin:0">Football data provided by <a href="https://www.football-data.org" rel="noopener">football-data.org</a>. On the free plan, scores can run a few minutes behind. Club badges are simple colour marks, not official crests.</p>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const COMPS = [
+  {code:"PL", name:"Premier League", country:"England", top:4, bot:3},
+  {code:"PD", name:"La Liga", country:"Spain", top:4, bot:3},
+  {code:"SA", name:"Serie A", country:"Italy", top:4, bot:3},
+  {code:"BL1", name:"Bundesliga", country:"Germany", top:4, bot:3},
+  {code:"FL1", name:"Ligue 1", country:"France", top:4, bot:3},
+  {code:"CL", name:"Champions League", country:"Europe", top:8, bot:0},
+  {code:"ELC", name:"Championship", country:"England", top:2, bot:3}
+];
+const COMP = Object.fromEntries(COMPS.map(c => [c.code, c]));
+
+// ---------- data ----------
+const memo = new Map();
+async function api(path, ttl = 60) {
+  const hit = memo.get(path);
+  if (hit && hit.exp > Date.now()) return hit.data;
+  const r = await fetch("/api/" + path);
+  let data = null; try { data = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(data?.message || "Couldn't load the data.");
+  memo.set(path, {data, exp: Date.now() + ttl * 1000});
+  return data;
+}
+
+// ---------- helpers ----------
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const parseDay = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const fmtDay = (d, o = {weekday:"long", day:"numeric", month:"long"}) => d.toLocaleDateString("en-GB", o);
+const fmtTime = u => new Date(u).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+const fmtDate = (s, o = {day:"numeric", month:"long", year:"numeric"}) => s ? parseDay(s.slice(0,10)).toLocaleDateString("en-GB", o) : "";
+const age = s => { if (!s) return null; const b = parseDay(s.slice(0,10)), t = new Date(); let a = t.getFullYear() - b.getFullYear(); if (t.getMonth() < b.getMonth() || (t.getMonth() == b.getMonth() && t.getDate() < b.getDate())) a--; return a; };
+const ini = n => String(n || "?").split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const ord = n => n + (["th","st","nd","rd"][((n%100)-20)%10] || ["th","st","nd","rd"][n%100] || "th");
+const short = t => t?.shortName || t?.name || "TBC";
+
+const COLORS = {red:"#d32f2f", blue:"#1e5bb8", "sky blue":"#6cabdd", "light blue":"#6cabdd", navy:"#1b2a55", "navy blue":"#1b2a55", "royal blue":"#1d4ed8", white:"#ffffff", black:"#1a1a1a", yellow:"#f2c200", gold:"#c9a227", green:"#1f8a3d", claret:"#7a1f3d", maroon:"#7a1f2b", burgundy:"#7a1f3d", orange:"#f28c28", amber:"#f5a12d", purple:"#6a2c91", violet:"#6a2c91", grey:"#7b8494", gray:"#7b8494", silver:"#a7afbb", brown:"#6d4c32", pink:"#e86aa6", granate:"#7a1f3d", azure:"#2a7de1"};
+const teamCache = {};
+function colours(t) {
+  const parts = String(teamCache[t?.id]?.clubColors || t?.clubColors || "").toLowerCase().split("/").map(s => s.trim());
+  const found = parts.map(p => COLORS[p] || Object.entries(COLORS).find(([k]) => p.includes(k))?.[1]).filter(Boolean);
+  let bg = found.find(c => c != "#ffffff") || "#1b2a55", ring = found.find(c => c != bg) || "#ffffff";
+  const light = ["#ffffff","#f2c200","#f5a12d","#a7afbb","#6cabdd","#c9a227"].includes(bg);
+  return {bg, ring, fg: light ? "#10233f" : "#ffffff"};
+}
+function badge(t, size) {
+  const c = colours(t), code = t?.tla || ini(t?.shortName || t?.name).slice(0,3) || "?";
+  const s = size ? `;width:${size}px;height:${size}px;font-size:${Math.round(size/3.4)}px` : "";
+  return `<span class="badge" style="background:${c.bg};color:${c.fg};--ring:${c.ring}99${s}" aria-hidden="true">${esc(code)}</span>`;
+}
+const loading = n => Array.from({length: n || 4}, () => `<div class="sk"></div>`).join("");
+const errBox = e => `<div class="card msg">${esc(e.message || e)}<br><button class="link" data-retry style="margin-top:10px">Try again</button></div>`;
+
+// ---------- match rows ----------
+const LIVE = ["IN_PLAY", "PAUSED", "LIVE"];
+function scoreCell(m) {
+  const ft = m.score?.fullTime || {}, live = LIVE.includes(m.status);
+  if (["FINISHED","AWARDED"].includes(m.status) || live) {
+    const lab = live ? (m.status == "PAUSED" ? "HT" : "Live") : (m.score?.duration == "PENALTY_SHOOTOUT" ? "Pens" : m.score?.duration == "EXTRA_TIME" ? "AET" : "FT");
+    return `<span class="s ${live ? "lv" : ""}">${ft.home ?? 0} – ${ft.away ?? 0}<small>${lab}</small></span>`;
+  }
+  if (m.status == "POSTPONED") return `<span class="s ko">Postp.</span>`;
+  if (m.status == "CANCELLED" || m.status == "SUSPENDED") return `<span class="s ko">${m.status == "CANCELLED" ? "Off" : "Susp."}</span>`;
+  return `<span class="s ko">${fmtTime(m.utcDate)}</span>`;
+}
+function mrow(m) {
+  const H = m.homeTeam, A = m.awayTeam;
+  return `<button class="mrow" data-go="match-${m.id}" aria-label="${esc(short(H))} v ${esc(short(A))}">
+  <span class="t h">${badge(H)}<span class="nm-l">${esc(short(H))}</span><span class="nm-s">${esc(H.tla || "")}</span></span>
+  ${scoreCell(m)}
+  <span class="t">${badge(A)}<span class="nm-l">${esc(short(A))}</span><span class="nm-s">${esc(A.tla || "")}</span></span></button>`;
+}
+function byComp(ms) {
+  const g = {};
+  ms.forEach(m => (g[m.competition?.code || "?"] ||= []).push(m));
+  const order = COMPS.map(c => c.code);
+  return Object.keys(g).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(k =>
+    `<div class="dh"><span>${esc(COMP[k]?.name || g[k][0].competition?.name)}</span><span>${esc(COMP[k]?.country || "")}</span></div>${g[k].sort((a,b) => a.utcDate.localeCompare(b.utcDate)).map(mrow).join("")}`).join("");
+}
+function byDay(ms) {
+  const g = {};
+  ms.forEach(m => (g[iso(new Date(m.utcDate))] ||= []).push(m));
+  return Object.keys(g).sort().map(d => `<div class="dh"><span>${fmtDay(parseDay(d))}</span></div>${g[d].map(mrow).join("")}`).join("");
+}
+
+// ---------- table ----------
+function table(rows, comp, opt = {}) {
+  const n = opt.total || rows.length;
+  return `<div class="card scroll"><table class="tbl"><thead><tr><th>#</th><th class="cl">Club</th><th>P</th><th class="opt">W</th><th class="opt">D</th><th class="opt">L</th><th class="opt">GF</th><th class="opt">GA</th><th>GD</th><th>Pts</th>${opt.form ? `<th class="opt">Form</th>` : ""}</tr></thead><tbody>
+  ${rows.map(r => `<tr class="${r.position <= comp.top ? "zt" : comp.bot && r.position > n - comp.bot ? "zb" : ""}${opt.hl == r.team.id ? " me" : ""}"><td class="pos">${r.position}</td><td class="cl"><button data-go="club-${r.team.id}">${badge(r.team)}${esc(short(r.team))}</button></td><td>${r.playedGames}</td><td class="opt">${r.won}</td><td class="opt">${r.draw}</td><td class="opt">${r.lost}</td><td class="opt">${r.goalsFor}</td><td class="opt">${r.goalsAgainst}</td><td>${r.goalDifference > 0 ? "+" : ""}${r.goalDifference}</td><td class="pts">${r.points}</td>${opt.form ? `<td class="opt">${formBoxes(r.form)}</td>` : ""}</tr>`).join("")}
+  </tbody></table></div>`;
+}
+const formBoxes = f => f ? `<span class="form">${String(f).split(/[,\s]*/).filter(x => "WDL".includes(x) && x).slice(-5).map(x => `<i class="${x}">${x}</i>`).join("")}</span>` : "";
+async function standings(code) {
+  const d = await api(`competitions/${code}/standings`, 300);
+  const groups = (d.standings || []).filter(s => s.type == "TOTAL");
+  groups.forEach(g => g.table.forEach(r => teamCache[r.team.id] ||= r.team));
+  return {season: d.season, groups};
+}
+
+// ---------- views ----------
+const view = {};
+const chips = (base, cur, list = COMPS) => `<div class="chips" role="group" aria-label="Competition">${list.map(c => `<button class="chip" aria-pressed="${c.code == cur}" data-go="${base}-${c.code}">${esc(c.name)}</button>`).join("")}</div>`;
+
+view.home = async () => {
+  const today = iso(new Date()), tomorrow = iso(addDays(new Date(), 1));
+  paint(`<section class="hero"><div><h1>Every club, every player, one place.</h1><p>Live scores, tables, squads and player profiles across Europe's top leagues.</p></div><img src="logo-white.png" alt="The Trequartista"></section>
+  <div class="g2 sec"><div><div class="sh"><h2>Today</h2><a href="#matches">All matches</a></div><div id="h-m">${loading(4)}</div></div>
+  <div><div class="sh"><h2>Premier League</h2><a href="#table-PL">Full table</a></div><div id="h-t">${loading(6)}</div></div></div>
+  <div class="sec"><div class="sh"><h2>Top scorers</h2><a href="#players-PL">All players</a></div><div id="h-s">${loading(3)}</div></div>`);
+  fill("#h-m", async () => {
+    let d = await api(`matches?dateFrom=${today}&dateTo=${tomorrow}`, 60);
+    let ms = (d.matches || []).filter(m => iso(new Date(m.utcDate)) == today);
+    if (ms.length) return `<div class="card ml">${byComp(ms)}</div>`;
+    const to = iso(addDays(new Date(), 9));
+    d = await api(`matches?dateFrom=${tomorrow}&dateTo=${to}`, 300);
+    ms = (d.matches || []).slice(0, 8);
+    return ms.length ? `<p class="sub" style="margin:0 0 10px">No games today. Coming up:</p><div class="card ml">${byDay(ms)}</div>` : `<div class="card msg">No matches in the next few days.</div>`;
+  });
+  fill("#h-t", async () => { const s = await standings("PL"); return table(s.groups[0].table.slice(0, 6), COMP.PL, {total: s.groups[0].table.length}); });
+  fill("#h-s", async () => { const d = await api(`competitions/PL/scorers?limit=6`, 900); return `<div class="plist">${(d.scorers || []).map(s => pcard(s)).join("")}</div>`; });
+};
+
+view.matches = async (day) => {
+  const cur = day ? parseDay(day) : new Date(); cur.setHours(0,0,0,0);
+  const t0 = new Date(); t0.setHours(0,0,0,0);
+  const days = Array.from({length: 15}, (_, i) => addDays(t0, i - 7));
+  if (!days.some(d => iso(d) == iso(cur))) days.push(cur);
+  paint(`<h1 class="pg">Matches</h1><p class="sub">${esc(fmtDay(cur))}</p>
+  <div class="days" id="days">${days.map(d => { const k = iso(d), rel = Math.round((d - t0) / 864e5); return `<button aria-pressed="${k == iso(cur)}" data-go="day-${k}"><span>${rel == 0 ? "Today" : rel == 1 ? "Tomorrow" : rel == -1 ? "Yesterday" : fmtDay(d, {weekday:"short"})}</span><b>${d.getDate()}</b></button>`; }).join("")}</div>
+  <div id="m-l">${loading(6)}</div>`);
+  $("#days [aria-pressed=true]")?.scrollIntoView({inline:"center", block:"nearest"});
+  fill("#m-l", async () => {
+    const d = await api(`matches?dateFrom=${iso(cur)}&dateTo=${iso(addDays(cur, 1))}`, 60);
+    const ms = (d.matches || []).filter(m => iso(new Date(m.utcDate)) == iso(cur));
+    return ms.length ? `<div class="card ml">${byComp(ms)}</div>` : `<div class="card msg">No matches in our competitions on this day.</div>`;
+  });
+};
+
+view.match = async (id) => {
+  paint(loading(5));
+  const m = await api(`matches/${id}`, 60);
+  const H = m.homeTeam, A = m.awayTeam, ft = m.score?.fullTime || {}, ht = m.score?.halfTime || {};
+  const done = ["FINISHED","AWARDED"].includes(m.status) || LIVE.includes(m.status);
+  const side = t => `<button data-go="club-${t.id}" style="display:grid;justify-items:center;gap:8px;font-weight:600">${badge(t, 64)}${esc(t.name)}</button>`;
+  const ref = (m.referees || []).find(r => r.type == "REFEREE") || m.referees?.[0];
+  const facts = [["Competition", m.competition?.name], ["Stage", m.matchday ? `Matchday ${m.matchday}` : (m.stage || "").replace(/_/g, " ").toLowerCase()], ["Kick-off", `${fmtDay(new Date(m.utcDate))}, ${fmtTime(m.utcDate)}`], ["Venue", m.venue], ["Half time", ht.home != null ? `${ht.home} – ${ht.away}` : null], ["Referee", ref?.name]].filter(f => f[1]);
+  paint(`<p><a class="link" data-back>← Back</a></p>
+  <div class="card" style="padding:24px 16px;text-align:center"><p class="sub" style="margin:0 0 14px">${esc(m.competition?.name)} · ${esc(fmtDay(new Date(m.utcDate)))}</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px">${side(H)}<div style="font:700 clamp(38px,9vw,56px) Inter,sans-serif;color:var(--brand)">${done ? `${ft.home ?? 0} – ${ft.away ?? 0}` : fmtTime(m.utcDate)}</div>${side(A)}</div>
+  <p class="sub" style="margin:16px 0 0">${LIVE.includes(m.status) ? `<b style="color:var(--live)">${m.status == "PAUSED" ? "Half time" : "Live"}</b>` : done ? "Full time" : esc(m.status == "POSTPONED" ? "Postponed" : "Not started")}</p></div>
+  <div class="g2 sec"><div><div class="sh"><h2>Match info</h2></div><div class="card facts">${facts.map(([k, v]) => `<p><span>${k}</span><b>${esc(v)}</b></p>`).join("")}</div></div>
+  <div><div class="sh"><h2>In the table</h2></div><div id="mt">${loading(2)}</div></div></div>`);
+  if (COMP[m.competition?.code] && m.competition.code != "CL") fill("#mt", async () => {
+    const s = await standings(m.competition.code), rows = s.groups[0].table.filter(r => r.team.id == H.id || r.team.id == A.id);
+    return table(rows, COMP[m.competition.code], {total: s.groups[0].table.length});
+  }); else $("#mt").innerHTML = `<div class="card msg">No league table for this match.</div>`;
+};
+
+view.table = async (code) => {
+  const C = COMP[code] || COMP.PL;
+  paint(`<h1 class="pg">League tables</h1><p class="sub" id="t-s">${esc(C.country)}</p>${chips("table", C.code)}<div id="t-t">${loading(10)}</div>`);
+  fill("#t-t", async () => {
+    const s = await standings(C.code);
+    if (s.season) $("#t-s").textContent = `${C.country} · ${s.season.startDate?.slice(0,4)}/${s.season.endDate?.slice(2,4)} season`;
+    return s.groups.map(g => `${g.group ? `<h3 style="margin:18px 0 8px">${esc(g.group.replace(/_/g, " "))}</h3>` : ""}${table(g.table, C, {form: true})}`).join("") +
+      `<div class="key"><span><i style="background:var(--acc)"></i>Top ${C.top}</span>${C.bot ? `<span><i style="background:var(--loss)"></i>Bottom ${C.bot}</span>` : ""}</div>`;
+  });
+};
+
+function pcard(s, stat = "goals") {
+  const v = stat == "ga" ? (s.goals || 0) + (s.assists || 0) : (s[stat] ?? 0);
+  return `<button class="card pc" data-go="player-${s.player.id}"><span class="av">${esc(ini(s.player.name))}</span><span><b>${esc(s.player.name)}</b><small>${esc(short(s.team))} · ${s.playedMatches ?? "?"} apps</small></span><span class="n">${v}<small>${{goals:"goals", assists:"assists", ga:"G+A"}[stat]}</small></span></button>`;
+}
+const state = {lb: "goals", ca: null, cb: null};
+view.players = async (code) => {
+  const C = COMP[code] || COMP.PL;
+  paint(`<h1 class="pg">Players</h1><p class="sub">Top scorers · ${esc(C.name)}</p>${chips("players", C.code)}<div id="p-l">${loading(8)}</div>`);
+  fill("#p-l", async () => {
+    const d = await api(`competitions/${C.code}/scorers?limit=30`, 900), S = d.scorers || [];
+    if (!S.length) return `<div class="card msg">No scorer data for this competition yet.</div>`;
+    window.__S = S;
+    if (!S.find(s => s.player.id == state.ca)) state.ca = S[0].player.id;
+    if (!S.find(s => s.player.id == state.cb) || state.cb == state.ca) state.cb = (S[1] || S[0]).player.id;
+    return leaderboard(S);
+  });
+};
+function leaderboard(S) {
+  const k = state.lb, val = s => k == "ga" ? (s.goals || 0) + (s.assists || 0) : (s[k] || 0);
+  const list = [...S].sort((a, b) => val(b) - val(a) || (b.goals || 0) - (a.goals || 0));
+  const opts = sel => S.map(s => `<option value="${s.player.id}"${s.player.id == sel ? " selected" : ""}>${esc(s.player.name)}</option>`).join("");
+  return `<div class="chips" role="group" aria-label="Rank by">${[["goals","Goals"],["assists","Assists"],["ga","Goals + assists"]].map(([id, l]) => `<button class="chip" aria-pressed="${id == k}" data-lb="${id}">${l}</button>`).join("")}</div>
+  <div class="card scroll"><table class="tbl"><thead><tr><th>#</th><th class="cl">Player</th><th>Apps</th><th>${{goals:"Gls", assists:"Ast", ga:"G+A"}[k]}</th><th class="opt">Pens</th><th class="opt">Per game</th></tr></thead><tbody>
+  ${list.map((s, i) => `<tr><td class="pos">${i + 1}</td><td class="cl"><button data-go="player-${s.player.id}"><span class="av">${esc(ini(s.player.name))}</span><span>${esc(s.player.name)}<small>${esc(short(s.team))} · ${esc(s.player.nationality || "")}</small></span></button></td><td>${s.playedMatches ?? "–"}</td><td class="pts">${val(s)}</td><td class="opt">${s.penalties ?? 0}</td><td class="opt">${s.playedMatches ? (val(s) / s.playedMatches).toFixed(2) : "–"}</td></tr>`).join("")}
+  </tbody></table></div>
+  <section class="sec" id="compare"><div class="sh"><h2>Compare players</h2></div>
+  <div class="cmp"><select id="ca" aria-label="First player">${opts(state.ca)}</select><select id="cb" aria-label="Second player">${opts(state.cb)}</select></div>
+  <div class="card vs" id="vs">${versus(S)}</div></section>`;
+}
+function versus(S) {
+  const A = S.find(s => s.player.id == state.ca), B = S.find(s => s.player.id == state.cb);
+  if (!A || !B) return "";
+  const pg = s => s.playedMatches ? +((s.goals || 0) / s.playedMatches).toFixed(2) : 0;
+  const rows = [["Appearances", A.playedMatches || 0, B.playedMatches || 0], ["Goals", A.goals || 0, B.goals || 0], ["Assists", A.assists || 0, B.assists || 0], ["Penalties", A.penalties || 0, B.penalties || 0], ["Goals per game", pg(A), pg(B)]];
+  return `<div class="lg"><span>${esc(A.player.name)}</span><span>${esc(B.player.name)}</span></div>${rows.map(([k, a, b]) => `<div class="row"><p><b>${a}</b><span>${k}</span><b>${b}</b></p><div class="tr"><i style="flex:${a || .001}"></i><i style="flex:${b || .001}"></i></div></div>`).join("")}`;
+}
+
+view.clubs = async (code) => {
+  const C = COMP[code] || COMP.PL;
+  paint(`<h1 class="pg">Clubs</h1><p class="sub">${esc(C.name)}</p>${chips("clubs", C.code)}<div id="c-l">${loading(8)}</div>`);
+  fill("#c-l", async () => {
+    const d = await api(`competitions/${C.code}/teams`, 86400);
+    (d.teams || []).forEach(t => teamCache[t.id] = t);
+    return `<div class="plist">${(d.teams || []).sort((a, b) => a.name.localeCompare(b.name)).map(t => `<button class="card pc" data-go="club-${t.id}">${badge(t, 40)}<span><b>${esc(t.name)}</b><small>${esc(t.venue || "")}</small></span></button>`).join("")}</div>`;
+  });
+};
+
+const POS = [["Goalkeeper", "Goalkeepers"], ["Defence", "Defenders"], ["Midfield", "Midfielders"], ["Offence", "Forwards"]];
+const posGroup = p => { p = String(p || ""); if (/keeper/i.test(p)) return "Goalkeeper"; if (/back|defen/i.test(p)) return "Defence"; if (/midfield/i.test(p)) return "Midfield"; if (/forward|wing|offence|attack|striker/i.test(p)) return "Offence"; return "Other"; };
+view.club = async (id) => {
+  paint(loading(6));
+  const t = await api(`teams/${id}`, 86400); teamCache[t.id] = t;
+  const comp = (t.runningCompetitions || []).find(c => COMP[c.code] && c.code != "CL");
+  const squad = t.squad || [];
+  const groups = [...POS, ["Other", "Other"]].map(([k, l]) => [l, squad.filter(p => posGroup(p.position) == k)]).filter(g => g[1].length);
+  const avgAge = squad.length ? (squad.reduce((s, p) => s + (age(p.dateOfBirth) || 0), 0) / squad.filter(p => p.dateOfBirth).length).toFixed(1) : "–";
+  const nats = new Set(squad.map(p => p.nationality).filter(Boolean)).size;
+  paint(`<div class="card"><div class="ph">${badge(t, 88)}<div><h1>${esc(t.name)}</h1><div class="meta">${comp ? `<button data-go="table-${comp.code}">${esc(COMP[comp.code].name)}</button>` : ""}${t.venue ? `<span>${esc(t.venue)}</span>` : ""}${t.founded ? `<span>Founded ${t.founded}</span>` : ""}${t.coach?.name ? `<span>Manager: ${esc(t.coach.name)}</span>` : ""}</div></div></div>
+  <div class="kf"><div><b id="c-pos">–</b><small>League position</small></div><div><b id="c-pts">–</b><small>Points</small></div><div><b>${squad.length || "–"}</b><small>Squad size</small></div><div><b>${avgAge}</b><small>Average age</small></div></div></div>
+  <div class="g2 sec"><div><div class="sh"><h2>Matches</h2></div><div id="c-m">${loading(5)}</div></div>
+  <div><div class="sh"><h2>In the table</h2></div><div id="c-t">${loading(4)}</div>
+  <div class="sh sec"><h2>Club info</h2></div><div class="card facts">${[["Full name", t.name], ["Short name", t.shortName], ["Ground", t.venue], ["Founded", t.founded], ["Colours", t.clubColors], ["Country", t.area?.name], ["Nationalities in squad", nats || null], ["Website", t.website]].filter(f => f[1]).map(([k, v]) => `<p><span>${k}</span><b>${k == "Website" ? `<a href="${esc(v)}" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : esc(v)}</b></p>`).join("")}</div></div></div>
+  ${groups.length ? `<section class="sec"><div class="sh"><h2>Squad</h2></div>${groups.map(([l, ps]) => `<h3 style="margin:16px 0 8px;font-size:18px">${l}</h3><div class="card scroll"><table class="tbl"><thead><tr><th class="cl">Player</th><th>Age</th><th class="opt">Nationality</th></tr></thead><tbody>${ps.sort((a, b) => (age(b.dateOfBirth) || 0) - (age(a.dateOfBirth) || 0)).map(p => `<tr><td class="cl"><button data-go="player-${p.id}"><span class="av">${esc(ini(p.name))}</span><span>${esc(p.name)}<small>${esc(p.position || "")}</small></span></button></td><td>${age(p.dateOfBirth) ?? "–"}</td><td class="opt">${esc(p.nationality || "–")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</section>` : ""}`);
+  const from = iso(addDays(new Date(), -45)), to = iso(addDays(new Date(), 30));
+  fill("#c-m", async () => {
+    const d = await api(`teams/${id}/matches?dateFrom=${from}&dateTo=${to}`, 600), ms = d.matches || [];
+    const past = ms.filter(m => ["FINISHED","AWARDED"].includes(m.status) || LIVE.includes(m.status)).slice(-5), next = ms.filter(m => !past.includes(m) && !["FINISHED","AWARDED"].includes(m.status)).slice(0, 5);
+    return (past.length || next.length) ? `<div class="card ml">${next.length ? `<div class="dh"><span>Next</span></div>${next.map(mrow).join("")}` : ""}${past.length ? `<div class="dh"><span>Recent</span></div>${past.reverse().map(mrow).join("")}` : ""}</div>` : `<div class="card msg">No recent or upcoming matches.</div>`;
+  });
+  if (comp) fill("#c-t", async () => {
+    const s = await standings(comp.code), rows = s.groups[0].table, r = rows.find(x => x.team.id == t.id);
+    if (!r) return `<div class="card msg">Not in this table.</div>`;
+    $("#c-pos").textContent = ord(r.position); $("#c-pts").textContent = r.points;
+    return table(rows.slice(Math.max(0, r.position - 3), r.position + 2), COMP[comp.code], {hl: t.id, total: rows.length});
+  }); else $("#c-t").innerHTML = `<div class="card msg">No league table for this club.</div>`;
+};
+
+view.player = async (id) => {
+  paint(loading(6));
+  const p = await api(`persons/${id}`, 86400), a = age(p.dateOfBirth), team = p.currentTeam;
+  const contract = team?.contract;
+  const facts = [["Full name", [p.firstName, p.lastName].filter(Boolean).join(" ") || p.name], ["Date of birth", p.dateOfBirth ? fmtDate(p.dateOfBirth) + (a != null ? ` (${a})` : "") : null], ["Nationality", p.nationality], ["Position", p.position || p.section], ["Shirt number", p.shirtNumber], ["Current club", team?.name], ["Joined", contract?.start ? fmtDate(contract.start + "-01", {month:"long", year:"numeric"}) : null], ["Contract until", contract?.until ? fmtDate(contract.until + "-01", {month:"long", year:"numeric"}) : null]].filter(f => f[1] != null && f[1] !== "");
+  const today = new Date(), bday = p.dateOfBirth && p.dateOfBirth.slice(5, 10) == `${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+  const lc = (team?.runningCompetitions || []).find(c => COMP[c.code] && c.code != "CL");
+  paint(`<p><a class="link" data-back>← Back</a></p>
+  <div class="card"><div class="ph"><span class="av">${esc(ini(p.name))}</span><div><h1>${esc(p.name)}</h1><div class="meta">${p.position ? `<span>${esc(p.position)}</span>` : ""}${team ? `<button data-go="club-${team.id}">${esc(team.name)}</button>` : ""}${p.nationality ? `<span>${esc(p.nationality)}</span>` : ""}${a != null ? `<span>Age ${a}</span>` : ""}${bday ? `<span style="color:var(--acc);font-weight:600">Birthday today</span>` : ""}</div></div></div>
+  <div class="kf" id="p-k"><div><b>${a ?? "–"}</b><small>Age</small></div><div><b>${p.shirtNumber ?? "–"}</b><small>Shirt</small></div><div><b>–</b><small>League goals</small></div><div><b>–</b><small>League assists</small></div></div></div>
+  <div class="g2 sec"><div><div class="sh"><h2>Profile</h2></div><div class="card facts">${facts.map(([k, v]) => `<p><span>${k}</span><b>${esc(v)}</b></p>`).join("")}</div></div>
+  <div><div class="sh"><h2>This season</h2></div><div id="p-s">${lc ? loading(3) : `<div class="card msg">No league stats available.</div>`}</div></div></div>`);
+  if (lc) fill("#p-s", async () => {
+    const d = await api(`competitions/${lc.code}/scorers?limit=30`, 900);
+    const S = d.scorers || [], i = S.findIndex(s => s.player.id == p.id), s = S[i];
+    if (!s) return `<div class="card msg">Not in the ${esc(COMP[lc.code].name)}'s top 30 scorers this season, so no goal stats to show.</div>`;
+    const k = $("#p-k").children; k[2].querySelector("b").textContent = s.goals ?? 0; k[3].querySelector("b").textContent = s.assists ?? 0;
+    return `<div class="card facts">${[["Competition", COMP[lc.code].name], ["Scoring rank", ord(i + 1)], ["Appearances", s.playedMatches], ["Goals", s.goals], ["Assists", s.assists ?? 0], ["Penalties", s.penalties ?? 0], ["Goals per game", s.playedMatches ? (s.goals / s.playedMatches).toFixed(2) : null]].filter(f => f[1] != null).map(([k, v]) => `<p><span>${k}</span><b>${esc(v)}</b></p>`).join("")}</div>`;
+  });
+};
+
+// ---------- render ----------
+let token = 0;
+const paint = html => { $("#app").innerHTML = html; };
+async function fill(sel, fn) { const my = token; try { const html = await fn(); if (my == token && $(sel)) $(sel).innerHTML = html; } catch (e) { if (my == token && $(sel)) $(sel).innerHTML = errBox(e); } }
+const tabOf = h => h.startsWith("table") ? "table-PL" : h.startsWith("club") ? "clubs-PL" : h.startsWith("player") ? "players-PL" : h.startsWith("day") || h.startsWith("match") ? "matches" : h;
+async function render() {
+  token++;
+  const h = location.hash.slice(1) || "home";
+  const [name, ...rest] = h.split("-"), arg = rest.join("-");
+  document.querySelectorAll("#nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") == "#" + tabOf(h)));
+  const fn = {home: view.home, matches: view.matches, day: view.matches, match: view.match, table: view.table, players: view.players, clubs: view.clubs, club: view.club, player: view.player}[name] || view.home;
+  const my = token;
+  try { await fn(arg || undefined); } catch (e) { if (my == token) paint(errBox(e)); }
+  if (my == token) document.title = (h == "home" ? "" : ($("#app h1")?.textContent || "") + " · ") + "The Trequartista";
+}
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go],[data-lb],[data-back],[data-retry]");
+  if (!b) return;
+  if (b.dataset.lb) { state.lb = b.dataset.lb; if (window.__S) $("#p-l").innerHTML = leaderboard(window.__S); return; }
+  if ("back" in b.dataset) { history.length > 1 ? history.back() : (location.hash = "home"); return; }
+  if ("retry" in b.dataset) { memo.clear(); render(); return; }
+  const to = b.dataset.go; if (location.hash == "#" + to) render(); else location.hash = to;
+});
+document.addEventListener("change", e => { if (e.target.id == "ca" || e.target.id == "cb") { state[e.target.id] = +e.target.value; $("#vs").innerHTML = versus(window.__S || []); } });
+
+// refresh live data every minute on match pages
+setInterval(() => { const h = location.hash.slice(1) || "home"; if (!document.hidden && /^(home|matches|day|match)/.test(h)) render(); }, 60000);
+
+// theme
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t == "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const ICONS = {moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+const setIcon = () => { const d = isDark(); $("#theme svg").innerHTML = d ? ICONS.sun : ICONS.moon; $("#theme").setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
+$("#theme").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("tq-theme", t); } catch (e) {} setIcon(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", setIcon);
+setIcon();
+render();
+}
+</script>
+</body>
+</html>
